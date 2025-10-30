@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "browser-sync": "^3.0.4"
+  },
+  "_npx": {
+    "packages": [
+      "browser-sync"
+    ]
+  }
+}
