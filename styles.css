@@ -89,11 +89,12 @@ header {
 
 /* Right: Social icons */
 .header-right {
-    grid-column: 3;
-    justify-self: end;
+    position: absolute;
+    right: 2rem;
     display: flex;
     gap: 1.5rem;
     align-items: center;
+    z-index: 10;
 }
 
 .social-icon {
@@ -102,6 +103,14 @@ header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+.social-icon img {
+    width: 28px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    background: transparent;
 }
 
 .social-icon:hover {
@@ -181,6 +190,7 @@ main {
 @media (max-width: 1024px) {
     .header-container {
         padding-left: 12rem;
+        padding-right: 12rem;
     }
     
     .header-center {
@@ -229,6 +239,8 @@ main {
     }
 
     .header-right {
+        position: static;
+        right: auto;
         gap: 1rem;
     }
 
