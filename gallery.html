@@ -12,6 +12,11 @@
             <div class="header-left">
                 <a href="index.html" class="logo-link">Bailey Van Wormer Music</a>
             </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
             <nav class="header-center">
                 <a href="index.html">Home</a>
                 <a href="gallery.html">Gallery</a>
@@ -35,6 +40,31 @@
             <p>Add your gallery content here.</p>
         </section>
     </main>
+
+    <script>
+        // Mobile menu toggle functionality
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const headerCenter = document.querySelector('.header-center');
+        
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', function() {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                headerCenter.classList.toggle('menu-open');
+                this.classList.toggle('active');
+            });
+            
+            // Close menu when clicking on a link
+            const navLinks = headerCenter.querySelectorAll('a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    headerCenter.classList.remove('menu-open');
+                    mobileMenuToggle.classList.remove('active');
+                });
+            });
+        }
+    </script>
 
 </body>
 </html>
