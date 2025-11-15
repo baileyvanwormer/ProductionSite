@@ -123,6 +123,14 @@
         // Mobile menu toggle functionality
         const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
         const headerCenter = document.querySelector('.header-center');
+        const headerRight = document.querySelector('.header-right');
+        
+        // Clone social icons into dropdown menu for mobile
+        if (headerRight && headerCenter && !headerCenter.querySelector('.mobile-social-icons')) {
+            const socialIconsClone = headerRight.cloneNode(true);
+            socialIconsClone.classList.add('mobile-social-icons');
+            headerCenter.appendChild(socialIconsClone);
+        }
         
         if (mobileMenuToggle) {
             mobileMenuToggle.addEventListener('click', function() {
@@ -132,8 +140,8 @@
                 this.classList.toggle('active');
             });
             
-            // Close menu when clicking on a link
-            const navLinks = headerCenter.querySelectorAll('a');
+            // Close menu when clicking on a link (but not social icons)
+            const navLinks = headerCenter.querySelectorAll('a:not(.social-icon)');
             navLinks.forEach(link => {
                 link.addEventListener('click', function() {
                     mobileMenuToggle.setAttribute('aria-expanded', 'false');
