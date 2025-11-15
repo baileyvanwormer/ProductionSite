@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Music Producer | Atlanta | Bailey Van Wormer</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="js/audio-loader.js" defer></script>
 </head>
 <body>
     <header>
@@ -44,9 +45,9 @@
                     <p>Description or notes about this track. Add details about the production, collaboration, or inspiration.</p>
                 </div>
                 <div class="demo-bubble">
-                    <!-- Option 1: Direct audio URL from CDN/storage -->
-                    <audio controls class="demo-player">
-                        <source src="https://your-cdn.com/audio/track1.mp3" type="audio/mpeg">
+                    <!-- Audio loaded from AWS S3 -->
+                    <audio controls class="demo-player" data-track-id="wanna-fall-in-love">
+                        <source type="audio/mpeg">
                         Your browser does not support the audio element.
                     </audio>
                     
@@ -63,9 +64,9 @@
                     <p>Description or notes about this track. Add details about the production, collaboration, or inspiration.</p>
                 </div>
                 <div class="demo-bubble">
-                    <!-- Option 1: Direct audio URL from CDN/storage -->
-                    <audio controls class="demo-player">
-                        <source src="https://your-cdn.com/audio/track1.mp3" type="audio/mpeg">
+                    <!-- Audio loaded from AWS S3 -->
+                    <audio controls class="demo-player" data-track-id="track-2">
+                        <source type="audio/mpeg">
                         Your browser does not support the audio element.
                     </audio>
                     
@@ -82,9 +83,9 @@
                     <p>Description or notes about this track. Add details about the production, collaboration, or inspiration.</p>
                 </div>
                 <div class="demo-bubble">
-                    <!-- Option 1: Direct audio URL from CDN/storage -->
-                    <audio controls class="demo-player">
-                        <source src="https://your-cdn.com/audio/track1.mp3" type="audio/mpeg">
+                    <!-- Audio loaded from AWS S3 -->
+                    <audio controls class="demo-player" data-track-id="track-3">
+                        <source type="audio/mpeg">
                         Your browser does not support the audio element.
                     </audio>
                     
@@ -104,9 +105,9 @@
                     <div class="demo-artwork">
                         <div class="artwork-placeholder">Artwork</div>
                     </div>
-                    <!-- Option 1: Direct audio URL from CDN/storage -->
-                    <audio controls class="demo-player">
-                        <source src="https://your-cdn.com/audio/track1.mp3" type="audio/mpeg">
+                    <!-- Audio loaded from AWS S3 -->
+                    <audio controls class="demo-player" data-track-id="track-4">
+                        <source type="audio/mpeg">
                         Your browser does not support the audio element.
                     </audio>
                     
