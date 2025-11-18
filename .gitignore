@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+npm-cache/
 package-lock.json
 yarn.lock
 
@@ -30,3 +31,4 @@ npm-debug.log*
 .env.local
 .env.*.local
 
+.vercel

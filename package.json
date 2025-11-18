@@ -19,6 +19,9 @@
     "url": "https://github.com/baileyvanwormer/ProductionSite/issues"
   },
   "homepage": "https://github.com/baileyvanwormer/ProductionSite#readme",
+  "dependencies": {
+    "aws-sdk": "^2.1691.0"
+  },
   "devDependencies": {
     "live-server": "^1.2.2"
   }
