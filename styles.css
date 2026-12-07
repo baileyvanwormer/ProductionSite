@@ -229,7 +229,10 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .perf-notes { margin-top: 1.5rem; }
 
 /* Tour map */
-.tour-map-row { display: grid; grid-template-columns: 1fr 2.4fr; gap: 3rem; align-items: center; margin-bottom: 3.5rem; }
+.tour-map-row {
+    display: grid; grid-template-columns: 1fr 2.4fr; gap: 3rem; align-items: center;
+    margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border);
+}
 .tour-map-text p { color: var(--muted); }
 .tour-map { position: relative; }
 .tour-map-base { width: 100%; height: auto; }
@@ -357,7 +360,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 
     .perf-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .video-row { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 3rem; padding-top: 2.5rem; }
-    .tour-map-row { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+    .tour-map-row { grid-template-columns: 1fr; gap: 1rem; margin-top: 3rem; padding-top: 2.5rem; }
     .soft-grid { grid-template-columns: 1fr; }
 
     .work { grid-template-columns: auto 1fr; }
