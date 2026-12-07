@@ -25,12 +25,12 @@
  */
 
 const TRACKS = {
+    'musc-261':         { title: 'Live band recording',                     artist: 'MUSC 261 final project · UNC',    s3Key: null, src: 'assets/audio/musc-261-live-band.mp3', spotify: null },
     'recursion':        { title: 'Recursion',                               artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: '1CAL22HowkPvnUVj4nHdHh' },
     'call-it-love':     { title: 'Call It Love (Bailey Van Wormer Rework)', artist: 'AMNES',                           s3Key: null, src: null, spotify: null, soundcloud: 'https://soundcloud.com/baileyvanwormer/callitlove' },
     'miss-me':          { title: 'Miss Me',                                 artist: 'Bailey Van Wormer & HESS',        s3Key: null, src: null, spotify: '4p1CmiW2kVNSMe0VNnUoo1' },
     'falling':          { title: 'Falling',                                 artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: '6hRd4uUenwicLiTxUnXqEw' },
-    'drifting':         { title: 'Drifting',                                artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: null },
-    'orchestral-score': { title: 'Orchestral score',                        artist: 'Bailey Van Wormer · Spring 2025', s3Key: null, src: null, spotify: null },
+    'drifting':         { title: 'Drifting in G Minor',                     artist: 'Bailey Van Wormer · Original score', s3Key: null, src: 'assets/audio/drifting.mp3', spotify: null },
 };
 
 const API_ENDPOINT = '/api/get-audio-url';
