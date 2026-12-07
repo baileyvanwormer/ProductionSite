@@ -5,8 +5,7 @@
  * shows a small label on hover, keyboard focus or tap.
  *
  * To add a show, add an entry to SHOWS with the venue's latitude/longitude
- * (right-click the venue in Google Maps to copy them) and its dates. `crowd`
- * is optional; the label leaves it out when missing.
+ * (right-click the venue in Google Maps to copy them) and its dates.
  *
  * The map image uses the Albers USA projection at 975×610; `project` below
  * reproduces it for the lower 48 states, so dots line up with the outline.
@@ -21,23 +20,23 @@ const SHOWS = [
     { venue: 'Water Street Music Hall', city: 'Rochester, NY',     lat: 43.1590, lon: -77.6130,  dates: ['2024-12-31'] },
     { venue: 'Cornerstone',             city: 'Berkeley, CA',      lat: 37.8670, lon: -122.2590, dates: ['2025-01-17'] },
     { venue: 'The Newberry',            city: 'Great Falls, MT',   lat: 47.5050, lon: -111.2990, dates: ['2025-02-01'] },
-    { venue: 'Baltimore Soundstage',    city: 'Baltimore, MD',     lat: 39.2853, lon: -76.6097,  dates: ['2025-02-22'], crowd: 800 },
+    { venue: 'Baltimore Soundstage',    city: 'Baltimore, MD',     lat: 39.2853, lon: -76.6097,  dates: ['2025-02-22'] },
     { venue: 'Palladium',               city: 'Worcester, MA',     lat: 42.2630, lon: -71.8010,  dates: ['2025-03-07'] },
     { venue: 'Empire Live',             city: 'Albany, NY',        lat: 42.6520, lon: -73.7530,  dates: ['2025-03-08'] },
     { venue: 'The Senate',              city: 'Columbia, SC',      lat: 34.0000, lon: -81.0270,  dates: ['2025-04-12'] },
     { venue: 'Georgia Theatre',         city: 'Athens, GA',        lat: 33.9590, lon: -83.3760,  dates: ['2025-04-18'] },
-    { venue: 'Knitting Factory',        city: 'Spokane, WA',       lat: 47.6560, lon: -117.4260, dates: ['2025-04-19'], crowd: 1000 },
+    { venue: 'Knitting Factory',        city: 'Spokane, WA',       lat: 47.6560, lon: -117.4260, dates: ['2025-04-19'] },
     { venue: 'The Webster',             city: 'Hartford, CT',      lat: 41.7470, lon: -72.6930,  dates: ['2025-06-06'] },
     { venue: 'House of Independents',   city: 'Asbury Park, NJ',   lat: 40.2200, lon: -74.0080,  dates: ['2025-06-07'] },
     { venue: 'Red Flag',                city: 'St. Louis, MO',     lat: 38.6340, lon: -90.2220,  dates: ['2025-06-21'] },
-    { venue: 'The Ritz',                city: 'Raleigh, NC',       lat: 35.8130, lon: -78.6170,  dates: ['2025-06-27'], crowd: 1000 },
+    { venue: 'The Ritz',                city: 'Raleigh, NC',       lat: 35.8130, lon: -78.6170,  dates: ['2025-06-27'] },
     { venue: 'The Underground',         city: 'Charlotte, NC',     lat: 35.2390, lon: -80.8350,  dates: ['2025-06-28'] },
-    { venue: 'The Masquerade',          city: 'Atlanta, GA',       lat: 33.7525, lon: -84.3915,  dates: ['2025-07-19'], crowd: 800 },
+    { venue: 'The Masquerade',          city: 'Atlanta, GA',       lat: 33.7525, lon: -84.3915,  dates: ['2025-07-19'] },
     { venue: 'Iron City',               city: 'Birmingham, AL',    lat: 33.5170, lon: -86.8130,  dates: ['2025-09-12'] },
     { venue: 'Mars Music Hall',         city: 'Huntsville, AL',    lat: 34.7270, lon: -86.5900,  dates: ['2025-09-13'] },
     { venue: 'The Signal',              city: 'Chattanooga, TN',   lat: 35.0300, lon: -85.3130,  dates: ['2025-10-24', '2026-10-30'] },
     { venue: 'Minglewood Hall',         city: 'Memphis, TN',       lat: 35.1300, lon: -89.9900,  dates: ['2025-10-25'] },
-    { venue: 'Skydeck on Broadway',     city: 'Nashville, TN',     lat: 36.1612, lon: -86.7775,  dates: ['2026-10-31'], crowd: 1600 },
+    { venue: 'Skydeck on Broadway',     city: 'Nashville, TN',     lat: 36.1612, lon: -86.7775,  dates: ['2026-10-31'] },
 ];
 
 // Albers equal-area conic, matching d3.geoAlbers().scale(1300).translate([487.5, 305])
@@ -145,7 +144,6 @@ if (typeof module !== 'undefined') module.exports = { project, SHOWS }; // for t
 
     function label(show) {
         const parts = [show.venue, show.city, show.dates.map(fmtDate).join(' and ')];
-        if (show.crowd) parts.push(`${show.crowd.toLocaleString()} attendance`);
         return parts;
     }
 
@@ -158,7 +156,7 @@ if (typeof module !== 'undefined') module.exports = { project, SHOWS }; // for t
         const strong = document.createElement('strong');
         strong.textContent = show.venue;
         const where = document.createElement('span');
-        where.textContent = show.crowd ? `${show.city} · ${show.crowd.toLocaleString()} attendance` : show.city;
+        where.textContent = show.city;
         tip.append(strong, where);
         show.dates.forEach((iso) => {
             const when = document.createElement('span');
