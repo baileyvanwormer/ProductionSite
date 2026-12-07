@@ -30,6 +30,7 @@ const TRACKS = {
     'call-it-love':     { title: 'Call It Love (Bailey Van Wormer Rework)', artist: 'AMNES',                           s3Key: null, src: null, spotify: null, soundcloud: 'https://soundcloud.com/baileyvanwormer/callitlove' },
     'miss-me':          { title: 'Miss Me',                                 artist: 'Bailey Van Wormer & HESS',        s3Key: null, src: null, spotify: '4p1CmiW2kVNSMe0VNnUoo1' },
     'falling':          { title: 'Falling',                                 artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: '6hRd4uUenwicLiTxUnXqEw' },
+    'achordants':       { title: 'Recording the UNC Achordants',           artist: 'MUSC 161 recording project · UNC', s3Key: null, src: 'assets/audio/achordants-live.m4a', spotify: null },
     'drifting':         { title: 'Drifting in G Minor',                     artist: 'Bailey Van Wormer · Original score', s3Key: null, src: 'assets/audio/drifting.mp3', spotify: null },
 };
 
