@@ -8,20 +8,29 @@
  * spectrum in the player bar.
  *
  * To make a track playable, give it an `s3Key` (e.g. 'music/recursion.mp3')
- * or a `src` (e.g. 'assets/audio/recursion.mp3'). Tracks with neither show a
- * disabled play button.
+ * or a `src` (e.g. 'assets/audio/recursion.mp3').
+ *
+ * `soundcloud` is a SoundCloud track URL, and `spotify` is a Spotify track ID
+ * (the part after /track/ in a share link). Each adds a "Listen on ..." link
+ * to the work. If the track has no `src` or `s3Key`, the play button opens
+ * that service's embedded player under the work instead (SoundCloud first,
+ * since it plays full tracks for everyone; Spotify plays full tracks only for
+ * visitors signed in to Spotify, and a 30-second preview otherwise). A local
+ * file is still preferred: it plays everywhere and drives the spectrum.
+ *
+ * Tracks with no audio source at all show a disabled play button.
  *
  * Note: the spectrum needs the S3 bucket to allow CORS GET requests from the
  * site's origin. If it doesn't, audio still plays and the spectrum is hidden.
  */
 
 const TRACKS = {
-    'recursion':        { title: 'Recursion',                                  artist: 'Bailey Van Wormer',               s3Key: null, src: null },
-    'call-it-love':     { title: 'Call It Love (Bailey Van Wormer Rework)',    artist: 'AMNES',                           s3Key: null, src: null },
-    'miss-me':          { title: 'Miss Me',                                    artist: 'Bailey Van Wormer & HESS',        s3Key: null, src: null },
-    'falling':          { title: 'Falling',                                    artist: 'Bailey Van Wormer',               s3Key: null, src: null },
-    'drifting':         { title: 'Drifting',                                   artist: 'Bailey Van Wormer',               s3Key: null, src: null },
-    'orchestral-score': { title: 'Orchestral score',                           artist: 'Bailey Van Wormer · Spring 2025', s3Key: null, src: null },
+    'recursion':        { title: 'Recursion',                               artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: '1CAL22HowkPvnUVj4nHdHh' },
+    'call-it-love':     { title: 'Call It Love (Bailey Van Wormer Rework)', artist: 'AMNES',                           s3Key: null, src: null, spotify: null, soundcloud: 'https://soundcloud.com/baileyvanwormer/callitlove' },
+    'miss-me':          { title: 'Miss Me',                                 artist: 'Bailey Van Wormer & HESS',        s3Key: null, src: null, spotify: '4p1CmiW2kVNSMe0VNnUoo1' },
+    'falling':          { title: 'Falling',                                 artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: '6hRd4uUenwicLiTxUnXqEw' },
+    'drifting':         { title: 'Drifting',                                artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: null },
+    'orchestral-score': { title: 'Orchestral score',                        artist: 'Bailey Van Wormer · Spring 2025', s3Key: null, src: null, spotify: null },
 };
 
 const API_ENDPOINT = '/api/get-audio-url';
@@ -62,6 +71,12 @@ const API_ENDPOINT = '/api/get-audio-url';
 
     buttons.forEach((btn) => {
         const track = TRACKS[btn.dataset.track];
+        if (track && track.soundcloud) addServiceLink(btn, 'SoundCloud', track.soundcloud);
+        if (track && track.spotify) addServiceLink(btn, 'Spotify', `https://open.spotify.com/track/${track.spotify}`);
+        if (track && !track.s3Key && !track.src && (track.soundcloud || track.spotify)) {
+            setupEmbed(btn, track);
+            return;
+        }
         if (!track || (!track.s3Key && !track.src)) {
             btn.disabled = true;
             btn.title = 'Audio coming soon';
@@ -77,6 +92,75 @@ const API_ENDPOINT = '/api/get-audio-url';
     });
 
     els.toggle.addEventListener('click', togglePlay);
+
+    // ---------- SoundCloud / Spotify embeds ----------
+
+    function addServiceLink(btn, name, url) {
+        const main = btn.closest('.work')?.querySelector('.work-main');
+        if (!main) return;
+        const link = document.createElement('a');
+        link.className = 'text-link service-link';
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = `Listen on ${name} ↗`;
+        main.appendChild(link);
+    }
+
+    function embedFrame(track) {
+        const frame = document.createElement('iframe');
+        frame.loading = 'lazy';
+        frame.width = '100%';
+        if (track.soundcloud) {
+            const params = new URLSearchParams({
+                url: track.soundcloud,
+                color: '#111111',
+                auto_play: 'true',          // the visitor just clicked play
+                hide_related: 'true',
+                show_comments: 'false',
+                show_reposts: 'false',
+                visual: 'false',
+            });
+            frame.src = `https://w.soundcloud.com/player/?${params}`;
+            frame.height = '166';
+            frame.allow = 'autoplay';
+            frame.title = `${track.title} on SoundCloud`;
+            frame.className = 'is-soundcloud';
+        } else {
+            frame.src = `https://open.spotify.com/embed/track/${track.spotify}?utm_source=generator&theme=0`;
+            frame.height = '152';
+            frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            frame.title = `${track.title} on Spotify`;
+        }
+        return frame;
+    }
+
+    function setupEmbed(btn, track) {
+        const work = btn.closest('.work');
+        if (!work) return;
+        const service = track.soundcloud ? 'SoundCloud' : 'Spotify';
+        btn.dataset.mode = 'embed';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', `Show ${service} player for ${track.title}`);
+
+        let panel = null;
+        btn.addEventListener('click', () => {
+            const open = btn.getAttribute('aria-expanded') !== 'true';
+            if (open && !panel) {
+                panel = document.createElement('div');
+                panel.className = 'work-embed';
+                panel.appendChild(embedFrame(track));
+                work.appendChild(panel);
+            }
+            // Closing removes the frame so its audio stops; reopening reloads it.
+            if (!open && panel) { panel.remove(); panel = null; }
+            // Only one audio source at a time: pause the site player.
+            if (open && audio && !audio.paused) audio.pause();
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', `${open ? 'Hide' : 'Show'} ${service} player for ${track.title}`);
+            btn.classList.toggle('is-open', open);
+        });
+    }
 
     els.seek.addEventListener('input', () => {
         seeking = true;
@@ -285,6 +369,7 @@ const API_ENDPOINT = '/api/get-audio-url';
         const playing = !!audio && !audio.paused && !audio.ended;
 
         buttons.forEach((btn) => {
+            if (btn.dataset.mode === 'embed') return;
             const active = btn.dataset.track === currentId;
             const isOn = active && playing;
             btn.classList.toggle('is-playing', isOn && btn.classList.contains('play-btn'));
