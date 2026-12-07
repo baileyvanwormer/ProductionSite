@@ -32,6 +32,11 @@ const TRACKS = {
     'falling':          { title: 'Falling',                                 artist: 'Bailey Van Wormer',               s3Key: null, src: null, spotify: '6hRd4uUenwicLiTxUnXqEw' },
     'achordants':       { title: 'Recording the UNC Achordants',           artist: 'MUSC 161 recording project · UNC', s3Key: null, src: 'assets/audio/achordants-live.m4a', spotify: null },
     'drifting':         { title: 'Drifting in G Minor',                     artist: 'Bailey Van Wormer · Original score', s3Key: null, src: 'assets/audio/drifting.mp3', spotify: null },
+    // Other Works
+    'wanna-fall-in-love':       { title: 'Wanna Fall in Love', artist: 'Indie pop demo · with sample vocal', src: 'assets/audio/wanna-fall-in-love-vocal.m4a' },
+    'wanna-fall-in-love-instr': { title: 'Wanna Fall in Love (instrumental)', artist: 'Indie pop demo · no vocal', src: 'assets/audio/wanna-fall-in-love-instrumental.m4a' },
+    'in-his-arms':              { title: 'In His Arms', artist: 'Country demo', src: 'assets/audio/in-his-arms.m4a' },
+    'long-way-home':            { title: 'Long Way Home', artist: 'Indie rock demo', src: 'assets/audio/long-way-home.m4a' },
 };
 
 const API_ENDPOINT = '/api/get-audio-url';
@@ -380,7 +385,9 @@ const API_ENDPOINT = '/api/get-audio-url';
                 const name = TRACKS[btn.dataset.track]?.title || '';
                 if (!btn.disabled) btn.setAttribute('aria-label', `${isOn ? 'Pause' : 'Play'} ${name}`);
             } else if (!btn.disabled) {
-                btn.textContent = isOn ? 'Pause' : 'Listen';
+                // Text buttons: data-label names what they play, e.g. "instrumental version".
+                const what = btn.dataset.label;
+                btn.textContent = what ? `${isOn ? 'Pause' : 'Play'} ${what}` : (isOn ? 'Pause' : 'Listen');
             }
         });
 
