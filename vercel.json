@@ -26,6 +26,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/music.html",
+      "destination": "/#works",
+      "permanent": true
+    },
+    {
+      "source": "/gallery.html",
+      "destination": "/#performance",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/#about",
+      "permanent": true
+    }
   ]
 }
-

@@ -3,83 +3,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Producer | Atlanta | Bailey Van Wormer</title>
+    <title>Bailey Van Wormer | Creative Portfolio</title>
+    <meta name="description" content="Creative portfolio of Bailey Van Wormer: produced works, live performance, software and background.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="js/main.js" defer></script>
+    <script src="js/player.js" defer></script>
 </head>
 <body>
-    <header>
-        <div class="header-container">
-            <div class="header-left">
-                <a href="index.html" class="logo-link">Bailey Van Wormer Music</a>
-            </div>
-            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#about" class="logo-link">Bailey Van Wormer Music</a>
+
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+                <span></span><span></span><span></span>
             </button>
-            <nav class="header-center">
-                <a href="index.html">Home</a>
-                <a href="music.html">Music</a>
-                <a href="contact.html">Contact</a>
-                <a href="gallery.html">Gallery</a>
+
+            <nav id="site-nav" class="site-nav" aria-label="Sections">
+                <a href="#about">About</a>
+                <a href="#works">Produced Works</a>
+                <a href="#performance">Live Performance</a>
+                <a href="#software">Software</a>
             </nav>
-            <div class="header-right">
-                <a href="https://instagram.com/baileywritesmusic" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/icons/newinsta.png" alt="Instagram" />
-                </a>
-                <a href="https://open.spotify.com/artist/2eOsHXtRWOqtkyUV1CiqwH" class="social-icon" aria-label="Spotify" target="_blank" rel="noopener noreferrer">
-                    <img src="assets/icons/spotify.png" alt="Spotify" />
-                </a>
-            </div>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <div class="hero-image-container">
-                    <img src="assets/images/Studio.jpg" alt="Bailey Van Wormer" class="hero-image" />
+    <main id="main">
+
+        <!-- ============ ABOUT (top of page) ============ -->
+        <section class="hero" id="about">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <p class="eyebrow">Creative Portfolio</p>
+                        <h1>Bailey Van Wormer</h1>
+                        <p class="hero-sub">Producer, engineer and composer · B.S. Computer Science, Music minor, Business minor, UNC Chapel Hill (2025)</p>
+
+                        <h2 class="hero-h2">About me</h2>
+                        <p>
+                            I'm from Raleigh, North Carolina, and I started producing electronic music when I was 12.
+                            Since 2016 I've released 14 records, signed a single to a German dance label, and toured
+                            30+ shows across 17 states as an electronic artist.
+                        </p>
+                        <p>
+                            At UNC Chapel Hill I studied Computer Science with minors in music and business.
+                        </p>
+                        <div class="hero-goal">
+                            <h3 class="list-title">Goals</h3>
+                            <p>
+                                I'm applying to graduate programs to become an audio engineer in Nashville's studio scene,
+                                focusing on country pop, contemporary Christian, and pop/electronic music.
+                            </p>
+                            <p>
+                                I also want to pursue research in audio software, including audio plug-in development and
+                                acoustic and electronic system modeling.
+                            </p>
+                        </div>
+
+                        <p class="hero-contact">
+                            <a href="mailto:baileyvanwormer@gmail.com">baileyvanwormer@gmail.com</a>
+                            <a href="https://open.spotify.com/artist/2eOsHXtRWOqtkyUV1CiqwH" target="_blank" rel="noopener noreferrer">Spotify</a>
+                            <a href="https://soundcloud.com/baileyvanwormer" target="_blank" rel="noopener noreferrer">SoundCloud</a>
+                        </p>
+                    </div>
+
+                    <figure class="hero-photo">
+                        <img src="assets/images/web/studio.jpg" alt="Bailey Van Wormer at a home studio desk with monitors and laptop">
+                    </figure>
                 </div>
-                <div class="hero-text">
-                    <h1>Bailey Van Wormer is a Producer and Engineer based in Atlanta, Georgia. He specializes in Pop, Electronic, and Indie Pop.</h1>
-                    <p>Originally born in Raleigh, NC, Bailey began producing electronic music at 12 years old. He toured the country as a performing DJ, playing for thousands in cities like New York, San Francisco, Washington D.C., and more. Bailey now focuses on producing for other artists who fall within the realm of Pop, Electronic, and Indie Pop.</p>
+
+                <div class="about-details">
+                    <div class="about-block">
+                        <h3 class="list-title">Education</h3>
+                        <p><strong>UNC Chapel Hill</strong>, B.S. Computer Science, Music minor, Business minor (2025)</p>
+                        <p class="muted">Music Production I &amp; II, Music Composition, Music Theory I, Fundamentals of Music</p>
+                    </div>
+
+                    <div class="about-block">
+                        <h3 class="list-title">Recording &amp; engineering</h3>
+                        <ul class="plain-list">
+                            <li>Recorded and mixed a full live band in a UNC studio (final project, Music Production II)</li>
+                            <li>Recorded two full a cappella groups at UNC</li>
+                            <li>Mix and master my own releases in a home studio</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-block">
+                        <h3 class="list-title">Classical training, 2017–2021</h3>
+                        <ul class="plain-list">
+                            <li>Governor's School of North Carolina, Instrumental Music</li>
+                            <li>Admissions nomination from the UNC Department of Music</li>
+                            <li>Meredith College Symphony Orchestra, UNCG Honor Band, Athens Drive HS Band</li>
+                            <li>Bassoon, trombone, piano</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-block">
+                        <h3 class="list-title">Tools</h3>
+                        <p><span class="muted">DAWs:</span> Ableton Live 12 (primary), Pro Tools, Logic Pro</p>
+                        <p><span class="muted">Favorite Plugins/VSTs:</span> FabFilter Pro-Q 3, Valhalla Room, Waves H-Delay, Serum 2, Kontakt 8, Spitfire LABS, BBC Symphony Orchestra</p>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <!-- ============ PRODUCED WORKS ============ -->
+        <section class="section" id="works">
+            <div class="container">
+                <header class="section-head">
+                    <h2>Produced Works</h2>
+                    <p class="section-lede">Originals, collaborations, remixes and orchestral writing. 14 releases as an electronic artist since 2016, 240K+ streams.</p>
+                </header>
+
+                <!--
+                  To add a work, copy one <li> block.
+                  data-track must match an entry in TRACKS in js/player.js.
+                -->
+                <ol class="work-list">
+                    <li class="work">
+                        <button class="play-btn" data-track="recursion" aria-label="Play Recursion"></button>
+                        <div class="work-main">
+                            <h3>Recursion</h3>
+                            <p class="work-meta">Original</p>
+                            <p class="work-desc">Produced and mixed the full release, including sound design and composition.</p>
+                        </div>
+                        <ul class="role-list"><li>Produced</li><li>Mixed</li><li>Composed</li><li>Sound design</li></ul>
+                    </li>
+                    <li class="work">
+                        <button class="play-btn" data-track="call-it-love" aria-label="Play Call It Love (Bailey Van Wormer Rework)"></button>
+                        <div class="work-main">
+                            <h3>Call It Love <span class="work-sub">(Bailey Van Wormer Rework)</span></h3>
+                            <p class="work-meta">AMNES · Remix</p>
+                            <p class="work-desc">Produced, mixed and mastered a full rework around the original vocal.</p>
+                        </div>
+                        <ul class="role-list"><li>Produced</li><li>Mixed</li><li>Mastered</li></ul>
+                    </li>
+                    <li class="work">
+                        <button class="play-btn" data-track="miss-me" aria-label="Play Miss Me"></button>
+                        <div class="work-main">
+                            <h3>Miss Me</h3>
+                            <p class="work-meta">with HESS · Original collaboration</p>
+                            <p class="work-desc">Co-produced the full release, focused mainly on melodic composition.</p>
+                        </div>
+                        <ul class="role-list"><li>Co-produced</li><li>Composed</li></ul>
+                    </li>
+                    <li class="work">
+                        <button class="play-btn" data-track="falling" aria-label="Play Falling"></button>
+                        <div class="work-main">
+                            <h3>Falling</h3>
+                            <p class="work-meta">Original · Future House Cloud (Germany), 2020</p>
+                            <p class="work-desc">Signed and released by a German dance label. Produced and mixed the full release, including sound design and composition.</p>
+                        </div>
+                        <ul class="role-list"><li>Produced</li><li>Mixed</li><li>Composed</li><li>Sound design</li></ul>
+                    </li>
+                    <li class="work">
+                        <button class="play-btn" data-track="musc-261" aria-label="Play live band recording"></button>
+                        <div class="work-main">
+                            <h3>Live band recording</h3>
+                            <p class="work-meta">MUSC 261 final project · Professor Pablo Vega · UNC</p>
+                            <p class="work-desc">Recorded a band playing live together in a large studio room at UNC. I worked on mic placement, tracking, and editing and mixing.</p>
+                        </div>
+                        <ul class="role-list"><li>Mic placement</li><li>Recorded</li><li>Edited</li><li>Mixed</li></ul>
+                    </li>
+                    <li class="work">
+                        <button class="play-btn" data-track="achordants" aria-label="Play Recording the UNC Achordants"></button>
+                        <div class="work-main">
+                            <h3>Recording the UNC Achordants</h3>
+                            <p class="work-meta">MUSC 161 recording project · Professor Pablo Vega · A cappella · UNC</p>
+                            <p class="work-desc">A live recording of the UNC Achordants. I handled the miking, recording, editing and mixing on my own. No pitch correction was used, since it was performed live.</p>
+                        </div>
+                        <ul class="role-list"><li>Mic placement</li><li>Recorded</li><li>Edited</li><li>Mixed</li></ul>
+                    </li>
+                    <li class="work">
+                        <button class="play-btn" data-track="drifting" aria-label="Play Drifting"></button>
+                        <div class="work-main">
+                            <h3>Drifting <span class="work-sub">in G Minor</span></h3>
+                            <p class="work-meta">MUSC 166 final composition project · Dr. Lee Weisert · UNC, Spring 2025</p>
+                            <p class="work-desc">An original score for full orchestra and SATB choir with electronic backing. I wrote, notated, produced and mixed the full piece, built on themes from my <em>Call It Love</em> rework. The recording opens with the one-bar click-in used to sync the orchestra to the backing track.</p>
+                            <a href="assets/docs/drifting-score.pdf" class="text-link" target="_blank" rel="noopener">View full score (PDF, 10 pages) ↗</a>
+                        </div>
+                        <ul class="role-list"><li>Composed</li><li>Notated</li><li>Produced</li><li>Mixed</li></ul>
+                    </li>
+                    <li class="work placeholder-block">
+                        <span class="play-btn" aria-hidden="true"></span>
+                        <div class="work-main">
+                            <h3>Additional work</h3>
+                            <p class="placeholder">To add: your other works. Give each one a title, its type, your role, and an audio file.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <p class="footnote">
+                    Full catalog:
+                    <a href="https://open.spotify.com/artist/2eOsHXtRWOqtkyUV1CiqwH" target="_blank" rel="noopener noreferrer">Spotify</a> ·
+                    <a href="https://soundcloud.com/baileyvanwormer" target="_blank" rel="noopener noreferrer">SoundCloud</a>.
+                    Collaborations with HESS and Henry Thrill.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============ LIVE PERFORMANCE ============ -->
+        <section class="section" id="performance">
+            <div class="container">
+                <header class="section-head">
+                    <h2>Live Performance</h2>
+                    <p class="section-lede">Toured as an electronic artist, mainly with the United We Dance concert tour: 30+ shows across 17 states for 20,000+ people.</p>
+                </header>
+
+                <div class="perf-grid">
+                    <div>
+                        <h3 class="list-title">Notable shows</h3>
+                        <table class="venues">
+                            <thead><tr><th scope="col">Venue</th><th scope="col">City</th><th scope="col" class="num">Attendance</th></tr></thead>
+                            <tbody>
+                                <tr><td>Skydeck on Broadway</td><td>Nashville, TN</td><td class="num">1,600</td></tr>
+                                <tr><td>The Ritz</td><td>Raleigh, NC</td><td class="num">1,000</td></tr>
+                                <tr><td>Knitting Factory</td><td>Spokane, WA</td><td class="num">1,000</td></tr>
+                                <tr><td>Baltimore Soundstage</td><td>Baltimore, MD</td><td class="num">800</td></tr>
+                                <tr><td>The Masquerade</td><td>Atlanta, GA</td><td class="num">800</td></tr>
+                            </tbody>
+                        </table>
+                        <ul class="plain-list perf-notes">
+                            <li>Closed for It's Murph</li>
+                        </ul>
+                    </div>
+                    <div class="perf-photos">
+                        <img src="assets/images/web/crowd.jpg" alt="Bailey on stage with arms raised in front of a packed crowd" loading="lazy" class="perf-photo-wide">
+                        <img src="assets/images/web/spokane.jpg" alt="Bailey performing to a crowd in Spokane, Washington" loading="lazy">
+                        <img src="assets/images/web/decks.jpg" alt="Bailey DJing in black and white" loading="lazy">
+                    </div>
+                </div>
+
+                <!--
+                  Live set video. Paste the YouTube video ID into data-youtube-id
+                  (the part after "v=" in a link like youtube.com/watch?v=VIDEO_ID).
+                -->
+                <div class="video-row">
+                    <div class="video-text">
+                        <h3 class="list-title">Recorded live set</h3>
+                        <p class="video-title">Live from San Francisco</p>
+                        <p>A full DJ set recorded as a virtual performance in San Francisco, built around melodic deep house.</p>
+                    </div>
+                    <div class="video-frame" data-youtube-id="S3kTbp03kOs" data-title="Live from San Francisco: recorded live set">
+                        <p class="placeholder">To add: the YouTube video ID for your live set.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SOFTWARE ============ -->
+        <section class="section" id="software">
+            <div class="container">
+                <header class="section-head">
+                    <h2>Software</h2>
+                    <p class="section-intro">I'm currently a full-time software engineer at Truist on the Payment Engine Modernization team, working on Zelle.</p>
+                    <p class="section-lede">Selected projects from my Computer Science degree and beyond:</p>
+                </header>
+
+                <div class="soft-grid">
+                    <article class="card">
+                        <p class="card-kicker">This site</p>
+                        <h3>Portfolio &amp; audio player</h3>
+                        <p>Hand-built in HTML, CSS and JavaScript. The track player streams audio from Amazon S3 through a Vercel serverless function and draws a live spectrum with the Web Audio API.</p>
+                        <ul class="tag-list"><li>JavaScript</li><li>Web Audio API</li><li>AWS S3</li><li>Vercel</li></ul>
+                    </article>
+
+                    <article class="card placeholder-block">
+                        <p class="card-kicker">Project</p>
+                        <h3>Software project</h3>
+                        <p class="placeholder">To add: the name, what it does, what you built, the languages and tools, and a link to the code or a demo.</p>
+                    </article>
+
+                    <article class="card placeholder-block">
+                        <p class="card-kicker">Project or experience</p>
+                        <h3>Software project</h3>
+                        <p class="placeholder">To add: another project, internship or job.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <script>
-        // Mobile menu toggle functionality
-        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-        const headerCenter = document.querySelector('.header-center');
-        const headerRight = document.querySelector('.header-right');
-        
-        // Clone social icons into dropdown menu for mobile
-        if (headerRight && headerCenter && !headerCenter.querySelector('.mobile-social-icons')) {
-            const socialIconsClone = headerRight.cloneNode(true);
-            socialIconsClone.classList.add('mobile-social-icons');
-            headerCenter.appendChild(socialIconsClone);
-        }
-        
-        if (mobileMenuToggle) {
-            mobileMenuToggle.addEventListener('click', function() {
-                const isExpanded = this.getAttribute('aria-expanded') === 'true';
-                this.setAttribute('aria-expanded', !isExpanded);
-                headerCenter.classList.toggle('menu-open');
-                this.classList.toggle('active');
-            });
-            
-            // Close menu when clicking on a link (but not social icons)
-            const navLinks = headerCenter.querySelectorAll('a:not(.social-icon)');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
-                    headerCenter.classList.remove('menu-open');
-                    mobileMenuToggle.classList.remove('active');
-                });
-            });
-        }
-    </script>
+    <footer class="site-footer">
+        <div class="container">© Bailey Van Wormer</div>
+    </footer>
 
+    <!-- ============ PLAYER BAR (driven by js/player.js) ============ -->
+    <div class="player" id="player" hidden>
+        <div class="player-inner">
+            <button class="player-toggle" id="player-toggle" aria-label="Pause"></button>
+            <div class="player-info">
+                <p class="player-title" id="player-title"></p>
+                <p class="player-artist" id="player-artist"></p>
+            </div>
+            <div class="player-progress">
+                <span class="player-time" id="player-current">0:00</span>
+                <input type="range" id="player-seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+                <span class="player-time" id="player-duration">0:00</span>
+            </div>
+            <canvas class="player-viz" id="player-viz" width="240" height="48" aria-hidden="true"></canvas>
+            <p class="player-status" id="player-status" role="status"></p>
+        </div>
+    </div>
 </body>
 </html>
