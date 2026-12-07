@@ -73,7 +73,7 @@ if (typeof module !== 'undefined') module.exports = { project, SHOWS }; // for t
 
     const dots = SHOWS.map((show, i) => {
         const [x, y] = project(show.lon, show.lat);
-        const r = show.dates.length > 1 ? 7 : 5.5; // venues played twice are a little larger
+        const r = 5.5;
 
         const g = document.createElementNS(NS, 'g');
         g.setAttribute('class', 'tour-dot');
