@@ -121,7 +121,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .hero-sub { color: var(--muted); font-size: 1rem; max-width: 34rem; }
 
 .hero-h2 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; }
-.hero-text > p:not(.eyebrow):not(.hero-sub):not(.hero-contact):not(.placeholder) { font-size: 1.08rem; max-width: 38rem; }
+.hero-text > p:not(.eyebrow):not(.hero-sub):not(.placeholder) { font-size: 1.08rem; max-width: 38rem; }
 .hero-text > p + p { margin-top: .9rem; }
 
 .hero-goal { margin-top: 1.75rem; padding: 1.1rem 0 1.1rem 1.25rem; border-left: 3px solid var(--text); max-width: 38rem; }
@@ -129,9 +129,6 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .hero-goal p { font-size: 1.08rem; }
 .hero-goal p + p { margin-top: .6rem; }
 
-.hero-contact { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; font-size: .95rem; }
-.hero-contact a { text-underline-offset: 3px; }
-.hero-contact a:first-child { font-weight: 600; }
 
 .hero-photo img {
     width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%;
@@ -147,6 +144,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 
 /* ---------- Sections ---------- */
 .section { padding: 5rem 0; border-top: 1px solid var(--border); }
+#works { padding-bottom: 2.5rem; } /* the catalog line ends the section, so less space below it */
 
 .section-head { margin-bottom: 2.5rem; max-width: 46rem; }
 .section-head h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); }
@@ -158,6 +156,8 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 
 .footnote { margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
 .footnote a { color: var(--text); }
+.more-works { margin-top: 1.5rem; }
+.more-works + .footnote { margin-top: .75rem; }
 
 /* ---------- Works ---------- */
 .work-list { border-top: 1px solid var(--border); }
@@ -297,6 +297,9 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .soft-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 
 .site-footer { padding: 2rem 0; border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.footer-links a { color: var(--text); text-underline-offset: 3px; }
 
 /* ---------- Player bar ---------- */
 .player {
@@ -374,6 +377,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 @media (max-width: 560px) {
     .container, .header-inner { padding: 0 1.1rem; }
     .section { padding: 3.75rem 0; }
+    #works { padding-bottom: 2rem; }
     .card { padding: 1.3rem; }
     .work { gap: 1rem; padding: 1.2rem .25rem; }
     .play-btn { width: 42px; height: 42px; }
