@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="js/main.js" defer></script>
     <script src="js/player.js" defer></script>
+    <script src="js/tour-map.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -213,6 +214,19 @@
                     <h2>Live Performance</h2>
                     <p class="section-lede">Toured as an electronic artist, mainly with the United We Dance concert tour: 30+ shows across 17 states for 20,000+ people.</p>
                 </header>
+
+                <!-- Tour map: shows are listed in SHOWS in js/tour-map.js -->
+                <div class="tour-map-row">
+                    <div class="tour-map-text">
+                        <h3 class="list-title">Tour map</h3>
+                        <p>Venues from the tour. Hover over a dot, or tap it on a phone, to see the show.</p>
+                    </div>
+                    <div class="tour-map" id="tour-map">
+                        <img src="assets/images/us-map.svg" alt="" class="tour-map-base">
+                        <svg class="tour-map-dots" viewBox="0 0 975 610" role="group" aria-label="Map of tour venues"></svg>
+                        <div class="tour-map-tip" role="status" hidden></div>
+                    </div>
+                </div>
 
                 <div class="perf-grid">
                     <div>
