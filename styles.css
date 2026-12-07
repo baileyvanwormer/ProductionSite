@@ -252,7 +252,8 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 }
 .tour-map-tip[hidden] { display: none; }
 .tour-map-tip strong { display: block; font-weight: 600; }
-.tour-map-tip span { color: var(--muted); }
+.tour-map-tip span { display: block; color: var(--muted); }
+.tour-map-tip .tour-map-date { color: var(--text); }
 .tour-map-tip.flip-right { transform: translate(-12%, -100%); }
 .tour-map-tip.flip-left { transform: translate(-88%, -100%); }
 .tour-map-tip.below { transform: translate(-50%, 0); }
