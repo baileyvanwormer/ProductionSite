@@ -27,7 +27,7 @@
 const TRACKS = {
     'musc-261':         { title: 'Live band recording',                     artist: 'MUSC 261 final project · UNC',    s3Key: null, src: 'assets/audio/musc-261-live-band.mp3', spotify: null },
     'recursion':        { title: 'Recursion',                               artist: 'Bailey Van Wormer',               s3Key: null, src: 'assets/audio/recursion.m4a', spotify: '1CAL22HowkPvnUVj4nHdHh' },
-    'call-it-love':     { title: 'Call It Love (Bailey Van Wormer Rework)', artist: 'AMNES',                           s3Key: null, src: null, spotify: null, soundcloud: 'https://soundcloud.com/baileyvanwormer/callitlove' },
+    'call-it-love':     { title: 'Call It Love (Bailey Van Wormer Rework)', artist: 'AMNES',                           s3Key: null, src: 'assets/audio/call-it-love.m4a', spotify: null, soundcloud: 'https://soundcloud.com/baileyvanwormer/callitlove' },
     'miss-me':          { title: 'Miss Me',                                 artist: 'Bailey Van Wormer & HESS',        s3Key: null, src: 'assets/audio/miss-me.m4a', spotify: '4p1CmiW2kVNSMe0VNnUoo1' },
     'falling':          { title: 'Falling',                                 artist: 'Bailey Van Wormer',               s3Key: null, src: 'assets/audio/falling.m4a', spotify: '6hRd4uUenwicLiTxUnXqEw' },
     'achordants':       { title: 'Recording the UNC Achordants',           artist: 'MUSC 161 recording project · UNC', s3Key: null, src: 'assets/audio/achordants-live.m4a', spotify: null },
