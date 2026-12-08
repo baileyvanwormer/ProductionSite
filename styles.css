@@ -159,6 +159,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .works-sub-title { font-size: 1.35rem; }
 .works-sub .work-list { margin-top: 1.5rem; }
 .more-works { margin-top: 1.5rem; }
+.card-links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
 .more-works + .footnote { margin-top: .75rem; }
 
 /* ---------- Works ---------- */
