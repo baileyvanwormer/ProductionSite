@@ -126,10 +126,6 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 .hero-text > p:not(.eyebrow):not(.hero-sub):not(.placeholder) { font-size: 1.08rem; max-width: 38rem; }
 .hero-text > p + p { margin-top: .9rem; }
 
-.hero-goal { margin-top: 1.75rem; padding: 1.1rem 0 1.1rem 1.25rem; border-left: 3px solid var(--text); max-width: 38rem; }
-.hero-goal .list-title { margin-bottom: .5rem; }
-.hero-goal p { font-size: 1.08rem; }
-.hero-goal p + p { margin-top: .6rem; }
 
 
 .hero-photo img {
