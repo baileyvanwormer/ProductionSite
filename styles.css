@@ -155,6 +155,9 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 
 .footnote { margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
 .footnote a { color: var(--text); }
+.works-sub + .works-sub { margin-top: 3.5rem; }
+.works-sub-title { font-size: 1.35rem; }
+.works-sub .work-list { margin-top: 1.5rem; }
 .more-works { margin-top: 1.5rem; }
 .more-works + .footnote { margin-top: .75rem; }
 
