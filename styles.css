@@ -359,7 +359,7 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
     .hero { padding: 2.5rem 0 3.5rem; }
     .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .hero-photo { order: -1; max-width: 420px; }
-    .hero-photo img { aspect-ratio: 4 / 3; }
+    .hero-photo img { aspect-ratio: 4 / 3; object-position: center 55%; }
     .about-details { grid-template-columns: 1fr 1fr; margin-top: 3rem; }
 
     .perf-grid { grid-template-columns: 1fr; gap: 2.5rem; }
