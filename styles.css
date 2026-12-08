@@ -135,9 +135,10 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
 
 .about-details {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem;
-    margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--text);
+    padding-top: 1.5rem; border-top: 1px solid var(--text);
     font-size: .92rem;
 }
+.details-title { margin-top: 4rem; }
 .about-block p + p { margin-top: .35rem; }
 
 /* ---------- Sections ---------- */
@@ -358,7 +359,8 @@ h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -.015em; }
     .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .hero-photo { order: -1; max-width: 420px; }
     .hero-photo img { aspect-ratio: 4 / 3; object-position: center 55%; }
-    .about-details { grid-template-columns: 1fr 1fr; margin-top: 3rem; }
+    .about-details { grid-template-columns: 1fr 1fr; }
+    .details-title { margin-top: 3rem; }
 
     .perf-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .video-row { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 3rem; padding-top: 2.5rem; }
